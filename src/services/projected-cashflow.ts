@@ -826,7 +826,11 @@ export async function getConsolidatedProjectedCashflow(
               dueDate: op.due_date || op.issue_date || todayStr,
               due_date: op.due_date || op.issue_date || todayStr,
               value: Number(op.face_value || 0),
-              status: op.status,
+              // Status no nível da OPERAÇÃO não significa parcela baixada: 'pago' da operação
+              // indica antecipação desembolsada ao cedente (regra de limite: pago consome,
+              // apenas 'liquidado' libera) — o recebível continua em aberto e deve ser
+              // projetado como ENTRADA futura (sem liquidation_date nem baixa no caixa).
+              status: op.status === 'pago' ? 'em_aberto' : op.status,
               payment_date: op.liquidation_date || null,
               data_pagamento: op.liquidation_date || null,
             },
