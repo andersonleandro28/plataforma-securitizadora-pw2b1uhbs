@@ -551,7 +551,7 @@ Deno.serve(async (req: Request) => {
           },
         )
 
-        page.drawLine({
+        currentPage.drawLine({
           start: { x: margin, y: currentY - 13 },
           end: { x: pageWidth - margin, y: currentY - 13 },
           thickness: 0.3,
@@ -617,7 +617,7 @@ Deno.serve(async (req: Request) => {
         },
       )
 
-      page.drawLine({
+      currentPage.drawLine({
         start: { x: margin, y: currentY - 13 },
         end: { x: pageWidth - margin, y: currentY - 13 },
         thickness: 0.3,
