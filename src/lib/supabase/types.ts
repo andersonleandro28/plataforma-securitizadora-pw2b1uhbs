@@ -1,11 +1,17 @@
 // AVOID UPDATING THIS FILE DIRECTLY. It is automatically generated.
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: '14.4'
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
@@ -15,6 +21,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -37,6 +44,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string | null
@@ -68,6 +76,7 @@ export type Database = {
           id: string
           rate: string | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_value: number
           border_id: string
@@ -90,11 +99,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'border_items_border_id_fkey'
-            columns: ['border_id']
+            foreignKeyName: "border_items_border_id_fkey"
+            columns: ["border_id"]
             isOneToOne: false
-            referencedRelation: 'borders'
-            referencedColumns: ['id']
+            referencedRelation: "borders"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -108,6 +117,7 @@ export type Database = {
           items_count: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           border_number: string
@@ -141,6 +151,7 @@ export type Database = {
           phone: string | null
           relationship: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ccb_id: string
@@ -167,11 +178,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'ccb_avalistas_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "ccb_avalistas_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -183,6 +194,7 @@ export type Database = {
           nome_arquivo: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           ccb_id?: string | null
           created_at?: string | null
@@ -199,11 +211,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'ccb_avalistas_documentos_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "ccb_avalistas_documentos_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -217,6 +229,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           ccb_id: string
           created_at?: string | null
@@ -237,11 +250,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'ccb_conjuges_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "ccb_conjuges_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -262,10 +275,11 @@ export type Database = {
           quitado_em: string
           quitado_por: string | null
           taxa_mensal_aplicada: number
-          taxas_detalhe: Json
+          taxas_detalhe: NonNullable<Json>
           taxas_integrais: number
           total_quitacao: number
         }
+        ComputedFields: never
         Insert: {
           bank_account_id?: string | null
           borrower_id?: string | null
@@ -282,7 +296,7 @@ export type Database = {
           quitado_em?: string
           quitado_por?: string | null
           taxa_mensal_aplicada?: number
-          taxas_detalhe?: Json
+          taxas_detalhe?: NonNullable<Json>
           taxas_integrais?: number
           total_quitacao?: number
         }
@@ -302,24 +316,24 @@ export type Database = {
           quitado_em?: string
           quitado_por?: string | null
           taxa_mensal_aplicada?: number
-          taxas_detalhe?: Json
+          taxas_detalhe?: NonNullable<Json>
           taxas_integrais?: number
           total_quitacao?: number
         }
         Relationships: [
           {
-            foreignKeyName: 'ccb_quitacoes_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "ccb_quitacoes_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'ccb_quitacoes_quitado_por_fkey'
-            columns: ['quitado_por']
+            foreignKeyName: "ccb_quitacoes_quitado_por_fkey"
+            columns: ["quitado_por"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -327,15 +341,15 @@ export type Database = {
         Row: {
           admin_notes: string | null
           bdigital_response_file: string | null
-          borrower_data: Json
+          borrower_data: NonNullable<Json>
           created_at: string
           deleted_at: string | null
-          docs_paths: Json
-          guarantees_data: Json
+          docs_paths: NonNullable<Json>
+          guarantees_data: NonNullable<Json>
           id: string
           liquidation_date: string | null
           liquidation_value: number | null
-          operation_data: Json
+          operation_data: NonNullable<Json>
           pdf_file_path: string | null
           quitacao: Json | null
           requested_value: number
@@ -344,18 +358,19 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           bdigital_response_file?: string | null
-          borrower_data?: Json
+          borrower_data?: NonNullable<Json>
           created_at?: string
           deleted_at?: string | null
-          docs_paths?: Json
-          guarantees_data?: Json
+          docs_paths?: NonNullable<Json>
+          guarantees_data?: NonNullable<Json>
           id?: string
           liquidation_date?: string | null
           liquidation_value?: number | null
-          operation_data?: Json
+          operation_data?: NonNullable<Json>
           pdf_file_path?: string | null
           quitacao?: Json | null
           requested_value: number
@@ -367,15 +382,15 @@ export type Database = {
         Update: {
           admin_notes?: string | null
           bdigital_response_file?: string | null
-          borrower_data?: Json
+          borrower_data?: NonNullable<Json>
           created_at?: string
           deleted_at?: string | null
-          docs_paths?: Json
-          guarantees_data?: Json
+          docs_paths?: NonNullable<Json>
+          guarantees_data?: NonNullable<Json>
           id?: string
           liquidation_date?: string | null
           liquidation_value?: number | null
-          operation_data?: Json
+          operation_data?: NonNullable<Json>
           pdf_file_path?: string | null
           quitacao?: Json | null
           requested_value?: number
@@ -386,11 +401,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'ccb_solicitacoes_user_id_fkey'
-            columns: ['user_id']
+            foreignKeyName: "ccb_solicitacoes_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -412,6 +427,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           bank_code?: string | null
@@ -479,6 +495,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           capital_social?: number | null
           cnpj: string
@@ -557,6 +574,7 @@ export type Database = {
           partner_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fixed_emission_cost?: number
@@ -600,6 +618,7 @@ export type Database = {
           reason: string | null
           version_number: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -622,18 +641,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'contract_versions_created_by_fkey'
-            columns: ['created_by']
+            foreignKeyName: "contract_versions_created_by_fkey"
+            columns: ["created_by"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'contract_versions_operation_id_fkey'
-            columns: ['operation_id']
+            foreignKeyName: "contract_versions_operation_id_fkey"
+            columns: ["operation_id"]
             isOneToOne: false
-            referencedRelation: 'credit_operations'
-            referencedColumns: ['id']
+            referencedRelation: "credit_operations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -651,6 +670,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           commission_anticipation_pct?: number
           commission_ccb_pct?: number
@@ -710,6 +730,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           borrower_id: string
           cedente: string
@@ -772,18 +793,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'credit_operations_borrower_id_fkey'
-            columns: ['borrower_id']
+            foreignKeyName: "credit_operations_borrower_id_fkey"
+            columns: ["borrower_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'credit_operations_manager_id_fkey'
-            columns: ['manager_id']
+            foreignKeyName: "credit_operations_manager_id_fkey"
+            columns: ["manager_id"]
             isOneToOne: false
-            referencedRelation: 'credit_managers'
-            referencedColumns: ['id']
+            referencedRelation: "credit_managers"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -793,6 +814,7 @@ export type Database = {
           label: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -819,6 +841,7 @@ export type Database = {
           pix_key: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account?: string | null
           bank?: string | null
@@ -847,11 +870,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'dados_bancarios_ccb_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "dados_bancarios_ccb_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -866,6 +889,7 @@ export type Database = {
           series_number: string
           volume: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           debenture_id: string
@@ -888,11 +912,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'debenture_series_debenture_id_fkey'
-            columns: ['debenture_id']
+            foreignKeyName: "debenture_series_debenture_id_fkey"
+            columns: ["debenture_id"]
             isOneToOne: false
-            referencedRelation: 'debentures'
-            referencedColumns: ['id']
+            referencedRelation: "debentures"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -912,6 +936,7 @@ export type Database = {
           total_amount: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -944,25 +969,25 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'debenture_subscriptions_investment_id_fkey'
-            columns: ['investment_id']
+            foreignKeyName: "debenture_subscriptions_investment_id_fkey"
+            columns: ["investment_id"]
             isOneToOne: false
-            referencedRelation: 'investments'
-            referencedColumns: ['id']
+            referencedRelation: "investments"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'debenture_subscriptions_investment_id_fkey'
-            columns: ['investment_id']
+            foreignKeyName: "debenture_subscriptions_investment_id_fkey"
+            columns: ["investment_id"]
             isOneToOne: false
-            referencedRelation: 'investments_view'
-            referencedColumns: ['id']
+            referencedRelation: "investments_view"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'debenture_subscriptions_series_id_fkey'
-            columns: ['series_id']
+            foreignKeyName: "debenture_subscriptions_series_id_fkey"
+            columns: ["series_id"]
             isOneToOne: false
-            referencedRelation: 'debenture_series'
-            referencedColumns: ['id']
+            referencedRelation: "debenture_series"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -980,6 +1005,7 @@ export type Database = {
           orgao_registro: string | null
           total_volume: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1031,6 +1057,7 @@ export type Database = {
           type: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           bank_account_id?: string | null
@@ -1077,25 +1104,25 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'expenses_bank_account_id_fkey'
-            columns: ['bank_account_id']
+            foreignKeyName: "expenses_bank_account_id_fkey"
+            columns: ["bank_account_id"]
             isOneToOne: false
-            referencedRelation: 'company_bank_accounts'
-            referencedColumns: ['id']
+            referencedRelation: "company_bank_accounts"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'expenses_category_id_fkey'
-            columns: ['category_id']
+            foreignKeyName: "expenses_category_id_fkey"
+            columns: ["category_id"]
             isOneToOne: false
-            referencedRelation: 'transaction_categories'
-            referencedColumns: ['id']
+            referencedRelation: "transaction_categories"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'expenses_supplier_id_fkey'
-            columns: ['supplier_id']
+            foreignKeyName: "expenses_supplier_id_fkey"
+            columns: ["supplier_id"]
             isOneToOne: false
-            referencedRelation: 'suppliers'
-            referencedColumns: ['id']
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1124,6 +1151,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ad_valorem_base?: string | null
           ad_valorem_rate?: number | null
@@ -1174,11 +1202,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'financial_parameters_updated_by_fkey'
-            columns: ['updated_by']
+            foreignKeyName: "financial_parameters_updated_by_fkey"
+            columns: ["updated_by"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1229,6 +1257,7 @@ export type Database = {
           yield_payment_regime: string
           yield_split_pct: number
         }
+        ComputedFields: never
         Insert: {
           allow_early_redemption?: boolean | null
           application_cotization_months?: number | null
@@ -1323,11 +1352,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'investment_products_series_id_fkey'
-            columns: ['series_id']
+            foreignKeyName: "investment_products_series_id_fkey"
+            columns: ["series_id"]
             isOneToOne: false
-            referencedRelation: 'debenture_series'
-            referencedColumns: ['id']
+            referencedRelation: "debenture_series"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1340,6 +1369,7 @@ export type Database = {
           investment_id: string
           uploaded_at: string | null
         }
+        ComputedFields: never
         Insert: {
           file_name: string
           file_path: string
@@ -1358,18 +1388,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'investment_proofs_investment_id_fkey'
-            columns: ['investment_id']
+            foreignKeyName: "investment_proofs_investment_id_fkey"
+            columns: ["investment_id"]
             isOneToOne: false
-            referencedRelation: 'investments'
-            referencedColumns: ['id']
+            referencedRelation: "investments"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investment_proofs_investment_id_fkey'
-            columns: ['investment_id']
+            foreignKeyName: "investment_proofs_investment_id_fkey"
+            columns: ["investment_id"]
             isOneToOne: false
-            referencedRelation: 'investments_view'
-            referencedColumns: ['id']
+            referencedRelation: "investments_view"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1408,6 +1438,7 @@ export type Database = {
           user_id: string | null
           yield_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           bank_account?: string | null
@@ -1478,32 +1509,32 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'investment_redemptions_investment_id_fkey'
-            columns: ['investment_id']
+            foreignKeyName: "investment_redemptions_investment_id_fkey"
+            columns: ["investment_id"]
             isOneToOne: false
-            referencedRelation: 'investments'
-            referencedColumns: ['id']
+            referencedRelation: "investments"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investment_redemptions_investment_id_fkey'
-            columns: ['investment_id']
+            foreignKeyName: "investment_redemptions_investment_id_fkey"
+            columns: ["investment_id"]
             isOneToOne: false
-            referencedRelation: 'investments_view'
-            referencedColumns: ['id']
+            referencedRelation: "investments_view"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investment_redemptions_reinvestment_product_id_fkey'
-            columns: ['reinvestment_product_id']
+            foreignKeyName: "investment_redemptions_reinvestment_product_id_fkey"
+            columns: ["reinvestment_product_id"]
             isOneToOne: false
-            referencedRelation: 'investment_products'
-            referencedColumns: ['id']
+            referencedRelation: "investment_products"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investment_redemptions_user_id_fkey'
-            columns: ['user_id']
+            foreignKeyName: "investment_redemptions_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1532,6 +1563,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bank_account_id?: string | null
           cautela_url?: string | null
@@ -1582,32 +1614,32 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'investments_bank_account_id_fkey'
-            columns: ['bank_account_id']
+            foreignKeyName: "investments_bank_account_id_fkey"
+            columns: ["bank_account_id"]
             isOneToOne: false
-            referencedRelation: 'company_bank_accounts'
-            referencedColumns: ['id']
+            referencedRelation: "company_bank_accounts"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investments_created_by_admin_fkey'
-            columns: ['created_by_admin']
+            foreignKeyName: "investments_created_by_admin_fkey"
+            columns: ["created_by_admin"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investments_product_id_fkey'
-            columns: ['product_id']
+            foreignKeyName: "investments_product_id_fkey"
+            columns: ["product_id"]
             isOneToOne: false
-            referencedRelation: 'investment_products'
-            referencedColumns: ['id']
+            referencedRelation: "investment_products"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investments_user_id_fkey'
-            columns: ['user_id']
+            foreignKeyName: "investments_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1623,6 +1655,7 @@ export type Database = {
           uploaded_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           document_type: string
           file_path: string
@@ -1659,6 +1692,7 @@ export type Database = {
           securitizadora_percentage: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_percentage: number
           created_at?: string
@@ -1683,18 +1717,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'manual_yield_entries_created_by_fkey'
-            columns: ['created_by']
+            foreignKeyName: "manual_yield_entries_created_by_fkey"
+            columns: ["created_by"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'manual_yield_entries_product_id_fkey'
-            columns: ['product_id']
+            foreignKeyName: "manual_yield_entries_product_id_fkey"
+            columns: ["product_id"]
             isOneToOne: false
-            referencedRelation: 'investment_products'
-            referencedColumns: ['id']
+            referencedRelation: "investment_products"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1708,6 +1742,7 @@ export type Database = {
           sincronizado: boolean
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1728,11 +1763,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'mapeamento_movimentacoes_movimentacao_caixa_id_fkey'
-            columns: ['movimentacao_caixa_id']
+            foreignKeyName: "mapeamento_movimentacoes_movimentacao_caixa_id_fkey"
+            columns: ["movimentacao_caixa_id"]
             isOneToOne: false
-            referencedRelation: 'movimentacoes_caixa'
-            referencedColumns: ['id']
+            referencedRelation: "movimentacoes_caixa"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1756,6 +1791,7 @@ export type Database = {
           user_id: string | null
           valor: number | null
         }
+        ComputedFields: never
         Insert: {
           bank_account_id?: string | null
           categoria?: string | null
@@ -1796,18 +1832,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'movimentacoes_caixa_bank_account_id_fkey'
-            columns: ['bank_account_id']
+            foreignKeyName: "movimentacoes_caixa_bank_account_id_fkey"
+            columns: ["bank_account_id"]
             isOneToOne: false
-            referencedRelation: 'company_bank_accounts'
-            referencedColumns: ['id']
+            referencedRelation: "company_bank_accounts"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'movimentacoes_caixa_transfer_counterpart_account_id_fkey'
-            columns: ['transfer_counterpart_account_id']
+            foreignKeyName: "movimentacoes_caixa_transfer_counterpart_account_id_fkey"
+            columns: ["transfer_counterpart_account_id"]
             isOneToOne: false
-            referencedRelation: 'company_bank_accounts'
-            referencedColumns: ['id']
+            referencedRelation: "company_bank_accounts"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1834,6 +1870,7 @@ export type Database = {
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aceito_em?: string | null
           aceito_hash?: string | null
@@ -1880,11 +1917,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'notificacoes_cessao_operation_id_fkey'
-            columns: ['operation_id']
+            foreignKeyName: "notificacoes_cessao_operation_id_fkey"
+            columns: ["operation_id"]
             isOneToOne: false
-            referencedRelation: 'credit_operations'
-            referencedColumns: ['id']
+            referencedRelation: "credit_operations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1900,6 +1937,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1924,11 +1962,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'notifications_user_id_fkey'
-            columns: ['user_id']
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1937,18 +1975,19 @@ export type Database = {
           ccb_id: string | null
           created_at: string
           id: string
-          installments: Json
+          installments: NonNullable<Json>
           net_value: number
           partner_bank: string
           status: string
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ccb_id?: string | null
           created_at?: string
           id?: string
-          installments?: Json
+          installments?: NonNullable<Json>
           net_value?: number
           partner_bank?: string
           status?: string
@@ -1959,7 +1998,7 @@ export type Database = {
           ccb_id?: string | null
           created_at?: string
           id?: string
-          installments?: Json
+          installments?: NonNullable<Json>
           net_value?: number
           partner_bank?: string
           status?: string
@@ -1968,11 +2007,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'operacoes_antecipacao_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "operacoes_antecipacao_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: true
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1994,6 +2033,7 @@ export type Database = {
           term_days: number | null
           total_discounts: number | null
         }
+        ComputedFields: never
         Insert: {
           ad_valorem_value?: number | null
           analysis_value?: number | null
@@ -2030,11 +2070,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'operation_calculations_operation_id_fkey'
-            columns: ['operation_id']
+            foreignKeyName: "operation_calculations_operation_id_fkey"
+            columns: ["operation_id"]
             isOneToOne: true
-            referencedRelation: 'credit_operations'
-            referencedColumns: ['id']
+            referencedRelation: "credit_operations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2050,6 +2090,7 @@ export type Database = {
           uploaded_at: string | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           file_name: string
@@ -2074,18 +2115,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'operation_documents_operation_id_fkey'
-            columns: ['operation_id']
+            foreignKeyName: "operation_documents_operation_id_fkey"
+            columns: ["operation_id"]
             isOneToOne: false
-            referencedRelation: 'credit_operations'
-            referencedColumns: ['id']
+            referencedRelation: "credit_operations"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'operation_documents_uploaded_by_fkey'
-            columns: ['uploaded_by']
+            foreignKeyName: "operation_documents_uploaded_by_fkey"
+            columns: ["uploaded_by"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2100,6 +2141,7 @@ export type Database = {
           old_status: string | null
           operation_id: string | null
         }
+        ComputedFields: never
         Insert: {
           borrower_observation?: string | null
           changed_at?: string | null
@@ -2122,18 +2164,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'operation_status_history_changed_by_fkey'
-            columns: ['changed_by']
+            foreignKeyName: "operation_status_history_changed_by_fkey"
+            columns: ["changed_by"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'operation_status_history_operation_id_fkey'
-            columns: ['operation_id']
+            foreignKeyName: "operation_status_history_operation_id_fkey"
+            columns: ["operation_id"]
             isOneToOne: false
-            referencedRelation: 'credit_operations'
-            referencedColumns: ['id']
+            referencedRelation: "credit_operations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2141,38 +2183,39 @@ export type Database = {
         Row: {
           changed_at: string | null
           changed_by: string | null
-          changes: Json
+          changes: NonNullable<Json>
           id: string
           parameter_id: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string | null
           changed_by?: string | null
-          changes: Json
+          changes: NonNullable<Json>
           id?: string
           parameter_id?: string | null
         }
         Update: {
           changed_at?: string | null
           changed_by?: string | null
-          changes?: Json
+          changes?: NonNullable<Json>
           id?: string
           parameter_id?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: 'parameter_history_changed_by_fkey'
-            columns: ['changed_by']
+            foreignKeyName: "parameter_history_changed_by_fkey"
+            columns: ["changed_by"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'parameter_history_parameter_id_fkey'
-            columns: ['parameter_id']
+            foreignKeyName: "parameter_history_parameter_id_fkey"
+            columns: ["parameter_id"]
             isOneToOne: false
-            referencedRelation: 'financial_parameters'
-            referencedColumns: ['id']
+            referencedRelation: "financial_parameters"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2184,6 +2227,7 @@ export type Database = {
           label: string
           symbol: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -2206,6 +2250,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2224,6 +2269,7 @@ export type Database = {
           label: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -2242,6 +2288,7 @@ export type Database = {
           id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2283,7 +2330,7 @@ export type Database = {
           kyc_signature_envelope_id: string | null
           kyc_signature_status: string | null
           kyc_signature_url: string | null
-          kyc_status: Database['public']['Enums']['kyc_status'] | null
+          kyc_status: Database["public"]["Enums"]["kyc_status"] | null
           lgpd_accepted: boolean | null
           lgpd_accepted_at: string | null
           pf_birth_city: string | null
@@ -2308,10 +2355,11 @@ export type Database = {
           pj_tax_regime: string | null
           pj_trade_name: string | null
           requires_password_change: boolean | null
-          role: Database['public']['Enums']['app_role']
+          role: Database["public"]["Enums"]["app_role"]
           updated_at: string | null
           wallet_balance: number | null
         }
+        ComputedFields: never
         Insert: {
           address_city?: string | null
           address_complement?: string | null
@@ -2340,7 +2388,7 @@ export type Database = {
           kyc_signature_envelope_id?: string | null
           kyc_signature_status?: string | null
           kyc_signature_url?: string | null
-          kyc_status?: Database['public']['Enums']['kyc_status'] | null
+          kyc_status?: Database["public"]["Enums"]["kyc_status"] | null
           lgpd_accepted?: boolean | null
           lgpd_accepted_at?: string | null
           pf_birth_city?: string | null
@@ -2365,7 +2413,7 @@ export type Database = {
           pj_tax_regime?: string | null
           pj_trade_name?: string | null
           requires_password_change?: boolean | null
-          role?: Database['public']['Enums']['app_role']
+          role?: Database["public"]["Enums"]["app_role"]
           updated_at?: string | null
           wallet_balance?: number | null
         }
@@ -2397,7 +2445,7 @@ export type Database = {
           kyc_signature_envelope_id?: string | null
           kyc_signature_status?: string | null
           kyc_signature_url?: string | null
-          kyc_status?: Database['public']['Enums']['kyc_status'] | null
+          kyc_status?: Database["public"]["Enums"]["kyc_status"] | null
           lgpd_accepted?: boolean | null
           lgpd_accepted_at?: string | null
           pf_birth_city?: string | null
@@ -2422,7 +2470,7 @@ export type Database = {
           pj_tax_regime?: string | null
           pj_trade_name?: string | null
           requires_password_change?: boolean | null
-          role?: Database['public']['Enums']['app_role']
+          role?: Database["public"]["Enums"]["app_role"]
           updated_at?: string | null
           wallet_balance?: number | null
         }
@@ -2441,6 +2489,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string
@@ -2472,7 +2521,7 @@ export type Database = {
           acquisition_value: number
           boleto_count: number
           boleto_unit_value: number
-          boletos: Json
+          boletos: NonNullable<Json>
           boletos_list_url: string | null
           ccb_id: string | null
           commission_rate_applied: number | null
@@ -2487,11 +2536,12 @@ export type Database = {
           tir_effective: number | null
           tomador_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_value: number
           boleto_count: number
           boleto_unit_value: number
-          boletos?: Json
+          boletos?: NonNullable<Json>
           boletos_list_url?: string | null
           ccb_id?: string | null
           commission_rate_applied?: number | null
@@ -2510,7 +2560,7 @@ export type Database = {
           acquisition_value?: number
           boleto_count?: number
           boleto_unit_value?: number
-          boletos?: Json
+          boletos?: NonNullable<Json>
           boletos_list_url?: string | null
           ccb_id?: string | null
           commission_rate_applied?: number | null
@@ -2527,25 +2577,25 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'recebiveis_ccb_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "recebiveis_ccb_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'recebiveis_ccb_manager_id_fkey'
-            columns: ['manager_id']
+            foreignKeyName: "recebiveis_ccb_manager_id_fkey"
+            columns: ["manager_id"]
             isOneToOne: false
-            referencedRelation: 'credit_managers'
-            referencedColumns: ['id']
+            referencedRelation: "credit_managers"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'recebiveis_ccb_tomador_id_fkey'
-            columns: ['tomador_id']
+            foreignKeyName: "recebiveis_ccb_tomador_id_fkey"
+            columns: ["tomador_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2561,6 +2611,7 @@ export type Database = {
           sio_score: number | null
           triggers: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -2585,11 +2636,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'risk_analysis_history_operation_id_fkey'
-            columns: ['operation_id']
+            foreignKeyName: "risk_analysis_history_operation_id_fkey"
+            columns: ["operation_id"]
             isOneToOne: false
-            referencedRelation: 'credit_operations'
-            referencedColumns: ['id']
+            referencedRelation: "credit_operations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2599,6 +2650,7 @@ export type Database = {
           label: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -2616,16 +2668,17 @@ export type Database = {
           created_at: string
           document_number: string
           id: string
-          raw_response: Json
+          raw_response: NonNullable<Json>
           risk_level: string
           score: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_number: string
           id?: string
-          raw_response: Json
+          raw_response: NonNullable<Json>
           risk_level: string
           score: number
           user_id: string
@@ -2634,7 +2687,7 @@ export type Database = {
           created_at?: string
           document_number?: string
           id?: string
-          raw_response?: Json
+          raw_response?: NonNullable<Json>
           risk_level?: string
           score?: number
           user_id?: string
@@ -2654,6 +2707,7 @@ export type Database = {
           phone: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           company_name: string
@@ -2687,6 +2741,7 @@ export type Database = {
           name: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2724,6 +2779,7 @@ export type Database = {
           status: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           bank_account_id?: string | null
@@ -2770,25 +2826,25 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'treasury_transactions_bank_account_id_fkey'
-            columns: ['bank_account_id']
+            foreignKeyName: "treasury_transactions_bank_account_id_fkey"
+            columns: ["bank_account_id"]
             isOneToOne: false
-            referencedRelation: 'company_bank_accounts'
-            referencedColumns: ['id']
+            referencedRelation: "company_bank_accounts"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'treasury_transactions_category_id_fkey'
-            columns: ['category_id']
+            foreignKeyName: "treasury_transactions_category_id_fkey"
+            columns: ["category_id"]
             isOneToOne: false
-            referencedRelation: 'transaction_categories'
-            referencedColumns: ['id']
+            referencedRelation: "transaction_categories"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'treasury_transactions_expense_id_fkey'
-            columns: ['expense_id']
+            foreignKeyName: "treasury_transactions_expense_id_fkey"
+            columns: ["expense_id"]
             isOneToOne: true
-            referencedRelation: 'expenses'
-            referencedColumns: ['id']
+            referencedRelation: "expenses"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2809,6 +2865,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           account_type: string
@@ -2843,11 +2900,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'user_bank_accounts_user_id_fkey'
-            columns: ['user_id']
+            foreignKeyName: "user_bank_accounts_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2872,6 +2929,7 @@ export type Database = {
           user_id: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           ccb_id?: string | null
           city?: string | null
@@ -2914,11 +2972,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'usuarios_avalistas_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "usuarios_avalistas_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2941,6 +2999,7 @@ export type Database = {
           user_id: string | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           ccb_id?: string | null
           city?: string | null
@@ -2979,11 +3038,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'usuarios_conjuges_ccb_id_fkey'
-            columns: ['ccb_id']
+            foreignKeyName: "usuarios_conjuges_ccb_id_fkey"
+            columns: ["ccb_id"]
             isOneToOne: false
-            referencedRelation: 'ccb_solicitacoes'
-            referencedColumns: ['id']
+            referencedRelation: "ccb_solicitacoes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -3014,6 +3073,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bank_account_id?: string | null
           cautela_url?: string | null
@@ -3064,32 +3124,32 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'investments_bank_account_id_fkey'
-            columns: ['bank_account_id']
+            foreignKeyName: "investments_bank_account_id_fkey"
+            columns: ["bank_account_id"]
             isOneToOne: false
-            referencedRelation: 'company_bank_accounts'
-            referencedColumns: ['id']
+            referencedRelation: "company_bank_accounts"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investments_created_by_admin_fkey'
-            columns: ['created_by_admin']
+            foreignKeyName: "investments_created_by_admin_fkey"
+            columns: ["created_by_admin"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investments_product_id_fkey'
-            columns: ['product_id']
+            foreignKeyName: "investments_product_id_fkey"
+            columns: ["product_id"]
             isOneToOne: false
-            referencedRelation: 'investment_products'
-            referencedColumns: ['id']
+            referencedRelation: "investment_products"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'investments_user_id_fkey'
-            columns: ['user_id']
+            foreignKeyName: "investments_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -3169,8 +3229,11 @@ export type Database = {
         Args: { p_bank_account_id: string }
         Returns: number
       }
-      is_admin: { Args: never; Returns: boolean }
-      limpar_tabelas_problematicas: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      limpar_tabelas_problematicas: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       liquidate_credit_operation_full:
         | {
             Args: {
@@ -3301,8 +3364,8 @@ export type Database = {
           user_id: string
         }
         SetofOptions: {
-          from: '*'
-          to: 'notifications'
+          from: "*"
+          to: "notifications"
           isOneToOne: true
           isSetofReturn: false
         }
@@ -3317,8 +3380,8 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: 'admin' | 'investor' | 'borrower' | 'staff' | 'accountant'
-      kyc_status: 'pending' | 'under_review' | 'approved' | 'rejected'
+      app_role: "admin" | "investor" | "borrower" | "staff" | "accountant"
+      kyc_status: "pending" | "under_review" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -3326,31 +3389,33 @@ export type Database = {
   }
 }
 
-type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
-    : never = never,
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
-    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R
       }
       ? R
@@ -3359,23 +3424,23 @@ export type Tables<
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Insert: infer I
       }
       ? I
@@ -3384,23 +3449,23 @@ export type TablesInsert<
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Update: infer U
       }
       ? U
@@ -3409,43 +3474,44 @@ export type TablesUpdate<
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema['Enums']
+    | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
-  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
-    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema['CompositeTypes']
+    | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
-  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
-    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never
 
 export const Constants = {
   public: {
     Enums: {
-      app_role: ['admin', 'investor', 'borrower', 'staff', 'accountant'],
-      kyc_status: ['pending', 'under_review', 'approved', 'rejected'],
+      app_role: ["admin", "investor", "borrower", "staff", "accountant"],
+      kyc_status: ["pending", "under_review", "approved", "rejected"],
     },
   },
 } as const
+
