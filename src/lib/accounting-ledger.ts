@@ -733,8 +733,14 @@ export async function fetchConsolidatedAccountingLedger(
     // O casamento exige que a despesa EXISTA hoje com status 'paid'
     // (paidExpenseBySupplierValue é construída das despesas atuais): despesa
     // vinculada apagada não suprime — o espelho continua sendo o único registro.
+    // SEM a guarda !dedupSuppressed: quando o mapeamento antigo
+    // (mapeamento_movimentacoes) já marca a mov como suprimida (dedupSuppressed
+    // true logo acima), a guarda impedia exatamente o casamento que deveria
+    // excluir a linha — o espelho continuava listado na data de registro
+    // (ex.: Valdir 3.000, registro 08/12, pagamento real 05/12 via tt da
+    // despesa b0c8e277). O return abaixo é MAIS forte que a supressão (exclui
+    // da listagem inteira), então roda independente dela.
     if (
-      !dedupSuppressed &&
       refTipo === 'fornecedor' &&
       type === 'out' &&
       mov.referencia_id &&
