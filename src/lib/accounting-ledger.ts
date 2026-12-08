@@ -652,19 +652,20 @@ export async function fetchConsolidatedAccountingLedger(
   }
 
   // Despesas PAGAS indexadas por fornecedor+valor: usada no passo 8 para
-  // suprimir a movimentação manual de pagamento a fornecedor
-  // (referencia_tipo='fornecedor', referencia_id = id do FORNECEDOR — nunca de
-  // despesa) quando o MESMO pagamento já entra no ledger pela despesa paga
-  // (passo 5, com a data real COALESCE(payment_date, due_date)) ou pelo espelho
-  // de tesouraria (tt.expense_id). O casamento por id não casa (fornecedor ≠
-  // despesa), e a mov manual leva a data de REGISTRO — duplicava a saída no
-  // extrato e no saldo. Chave com 2 casas para tolerar ruído de float. Não há
-  // risco de zerar o evento: a despesa paga é contada independentemente da mov.
-  const paidExpenseBySupplierValue = new Set<string>()
+  // identificar a despesa correspondente a uma movimentação manual de pagamento
+  // a fornecedor (referencia_tipo='fornecedor', referencia_id = id do
+  // FORNECEDOR — nunca de despesa; o casamento por id não casa). Guarda TAMBÉM
+  // se a despesa tem espelho de tesouraria ativo (tt.expense_id): é ele que
+  // PROVA que o desembolso da despesa já está contabilizado por outra fonte —
+  // sem essa prova a supressão apagava desembolsos bancários reais e distintos
+  // (a despesa "paga" não representava o fluxo da conta) e inflava o caixa na
+  // v0.0.1242. Chave com 2 casas para tolerar ruído de float.
+  const paidExpenseBySupplierValue = new Map<string, { mirrored: boolean }>()
   ;(exps || []).forEach((exp: any) => {
     if (exp.status !== 'paid' || !exp.supplier_id) return
-    paidExpenseBySupplierValue.add(
+    paidExpenseBySupplierValue.set(
       `${String(exp.supplier_id)}|${Number(exp.amount || 0).toFixed(2)}`,
+      { mirrored: exp.id ? ttExpenseIds.has(String(exp.id)) : false },
     )
   })
 
@@ -725,28 +726,23 @@ export async function fetchConsolidatedAccountingLedger(
 
     // Dedup fornecedor ↔ despesa paga: movimentação manual de pagamento a
     // fornecedor (saída) cujo fornecedor+valor corresponde a uma despesa PAGA é
-    // espelho do mesmo evento — a despesa (ou seu espelho tt, com a data real)
-    // já lançou a saída. EXCLUÍDO por completo do extrato (sem linha nenhuma,
-    // nem marcada como duplicada — decisão do usuário): o lançamento do evento
-    // aparece UMA ÚNICA VEZ, na DATA REAL do pagamento (data da despesa paga no
-    // passo 5 / espelho de tesouraria), nunca na data de registro da mov.
-    // O casamento exige que a despesa EXISTA hoje com status 'paid'
-    // (paidExpenseBySupplierValue é construída das despesas atuais): despesa
-    // vinculada apagada não suprime — o espelho continua sendo o único registro.
-    // SEM a guarda !dedupSuppressed: quando o mapeamento antigo
-    // (mapeamento_movimentacoes) já marca a mov como suprimida (dedupSuppressed
-    // true logo acima), a guarda impedia exatamente o casamento que deveria
-    // excluir a linha — o espelho continuava listado na data de registro
-    // (ex.: Valdir 3.000, registro 08/12, pagamento real 05/12 via tt da
-    // despesa b0c8e277). O return abaixo é MAIS forte que a supressão (exclui
-    // da listagem inteira), então roda independente dela.
+    // espelho do mesmo evento SOMENTE quando o desembolso da despesa já está
+    // contabilizado por outra fonte ativa — o espelho de tesouraria da despesa
+    // (tt.expense_id), que lança a saída na DATA REAL do pagamento. Suprimir a
+    // mov sem essa prova apagava desembolsos bancários reais e distintos (a
+    // despesa "paga" não representava o fluxo da conta) e inflava o caixa
+    // exatamente em R$ 2.861,30. Despesa paga SEM espelho de tesouraria (paga
+    // por fora / mapeamento antigo sem tt): a movimentação manual é o ÚNICO
+    // registro da saída real — NÃO é suprimida. Quando suprime, é EXCLUÍDO por
+    // completo do extrato (decisão do usuário): o evento aparece UMA ÚNICA VEZ,
+    // na DATA REAL (espelho tt da despesa).
     if (
       refTipo === 'fornecedor' &&
       type === 'out' &&
       mov.referencia_id &&
-      paidExpenseBySupplierValue.has(
+      paidExpenseBySupplierValue.get(
         `${String(mov.referencia_id)}|${Number(mov.valor || 0).toFixed(2)}`,
-      )
+      )?.mirrored
     ) {
       return
     }
