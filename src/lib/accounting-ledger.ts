@@ -651,6 +651,23 @@ export async function fetchConsolidatedAccountingLedger(
     despesa: 'Despesa Operacional',
   }
 
+  // Despesas PAGAS indexadas por fornecedor+valor: usada no passo 8 para
+  // suprimir a movimentação manual de pagamento a fornecedor
+  // (referencia_tipo='fornecedor', referencia_id = id do FORNECEDOR — nunca de
+  // despesa) quando o MESMO pagamento já entra no ledger pela despesa paga
+  // (passo 5, com a data real COALESCE(payment_date, due_date)) ou pelo espelho
+  // de tesouraria (tt.expense_id). O casamento por id não casa (fornecedor ≠
+  // despesa), e a mov manual leva a data de REGISTRO — duplicava a saída no
+  // extrato e no saldo. Chave com 2 casas para tolerar ruído de float. Não há
+  // risco de zerar o evento: a despesa paga é contada independentemente da mov.
+  const paidExpenseBySupplierValue = new Set<string>()
+  ;(exps || []).forEach((exp: any) => {
+    if (exp.status !== 'paid' || !exp.supplier_id) return
+    paidExpenseBySupplierValue.add(
+      `${String(exp.supplier_id)}|${Number(exp.amount || 0).toFixed(2)}`,
+    )
+  })
+
   ;(movs || []).forEach((mov: any) => {
     const catLower = (mov.categoria || '').toLowerCase()
     const refTipo = (mov.referencia_tipo || '').toLowerCase()
@@ -702,6 +719,23 @@ export async function fetchConsolidatedAccountingLedger(
     }
 
     const type: 'in' | 'out' = classifyMovimentacaoCaixaAccounting(mov.tipo)
+
+    // Dedup fornecedor ↔ despesa paga: movimentação manual de pagamento a
+    // fornecedor (saída) cujo fornecedor+valor corresponde a uma despesa PAGA é
+    // espelho do mesmo evento — a despesa (ou seu espelho tt, com a data real)
+    // já lançou a saída. Suprimido do SALDO apenas: permanece na listagem
+    // (dedup_suppressed), como nos demais casos de dedup.
+    if (
+      !dedupSuppressed &&
+      refTipo === 'fornecedor' &&
+      type === 'out' &&
+      mov.referencia_id &&
+      paidExpenseBySupplierValue.has(
+        `${String(mov.referencia_id)}|${Number(mov.valor || 0).toFixed(2)}`,
+      )
+    ) {
+      dedupSuppressed = true
+    }
 
     // Deduplicação simétrica Tesouraria ↔ Movimentações de Caixa (o espelho do
     // passo 3): se esta movimentação referencia o MESMO evento financeiro que
