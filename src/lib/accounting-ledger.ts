@@ -676,7 +676,10 @@ export async function fetchConsolidatedAccountingLedger(
     // LISTAGEM do Livro Caixa exibe TODOS os lançamentos. Um lançamento que
     // seria suprimido (espelho de despesa/resgate já lançado por outra fonte)
     // entra na lista com dedup_suppressed: true e é apenas ignorado no loop
-    // de saldo — nunca escondido da exibição.
+    // de saldo — nunca escondido da exibição. EXCEÇÃO (pedido do usuário): o
+    // espelho fornecedor+valor (abaixo) e os espelhos despesa↔tesouraria
+    // (passo 5) são EXCLUÍDOS por completo da listagem — o evento aparece
+    // UMA ÚNICA VEZ, na data real do pagamento.
     let dedupSuppressed = false
     const linkedExpenseId =
       movIdToExpenseId.get(mov.id) || (refTipo === 'despesa' ? mov.referencia_id : null)
@@ -723,8 +726,13 @@ export async function fetchConsolidatedAccountingLedger(
     // Dedup fornecedor ↔ despesa paga: movimentação manual de pagamento a
     // fornecedor (saída) cujo fornecedor+valor corresponde a uma despesa PAGA é
     // espelho do mesmo evento — a despesa (ou seu espelho tt, com a data real)
-    // já lançou a saída. Suprimido do SALDO apenas: permanece na listagem
-    // (dedup_suppressed), como nos demais casos de dedup.
+    // já lançou a saída. EXCLUÍDO por completo do extrato (sem linha nenhuma,
+    // nem marcada como duplicada — decisão do usuário): o lançamento do evento
+    // aparece UMA ÚNICA VEZ, na DATA REAL do pagamento (data da despesa paga no
+    // passo 5 / espelho de tesouraria), nunca na data de registro da mov.
+    // O casamento exige que a despesa EXISTA hoje com status 'paid'
+    // (paidExpenseBySupplierValue é construída das despesas atuais): despesa
+    // vinculada apagada não suprime — o espelho continua sendo o único registro.
     if (
       !dedupSuppressed &&
       refTipo === 'fornecedor' &&
@@ -734,7 +742,7 @@ export async function fetchConsolidatedAccountingLedger(
         `${String(mov.referencia_id)}|${Number(mov.valor || 0).toFixed(2)}`,
       )
     ) {
-      dedupSuppressed = true
+      return
     }
 
     // Deduplicação simétrica Tesouraria ↔ Movimentações de Caixa (o espelho do
