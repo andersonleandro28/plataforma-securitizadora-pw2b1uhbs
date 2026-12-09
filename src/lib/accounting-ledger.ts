@@ -228,12 +228,18 @@ export async function fetchConsolidatedAccountingLedger(
   // suprime do livro quando espelhada sem conta; aqui garantimos também que a
   // cópia da tesouraria não some 2× no fluxo bancário). Provado em dados:
   // residual −412,64 no global consolidado.
-  const ttExpenseIds = new Set<string>(
-    (tt || [])
-      .filter((tx: any) => !tx.status || tx.status === 'Confirmado')
-      .filter((tx: any) => tx.expense_id)
-      .map((tx: any) => String(tx.expense_id)),
-  )
+  // Espelhos de despesa EFETIVAMENTE lançados no livro (passo 3): um tt com
+  // expense_id só prova que o desembolso já está contabilizado por outra fonte
+  // quando ele PASSA pelo passo 3 sem ser descartado. A existência crua do tt
+  // não basta: se o espelho cai fora do livro (descarte no passo 3, fetch sem a
+  // linha, conta inexistente), suprimir a despesa (passo 5) E a movimentação
+  // manual fornecedor+valor (passo 8) zerava o evento — o desembolso saía do
+  // saldo por completo (caso WORLD TECNOLOGIA R$ 1.621, BNK Digital: despesa
+  // paga 09/10 + espelho ativo + movimentação manual, tudo suprimido, caixa
+  // inflado em R$ 1.621). Com o conjunto "counted" o evento conta EXATAMENTE
+  // uma vez: ou pelo espelho (tt-), ou pela despesa/movimentação quando o
+  // espelho não chega a ser lançado.
+  const countedExpenseMirrorIds = new Set<string>()
 
   const expenseMap = new Map<
     string,
@@ -449,6 +455,7 @@ export async function fetchConsolidatedAccountingLedger(
     const manualSemConta = Boolean(ref && ref.startsWith('manual-credit-')) && !bInfo.id
     if (manualSemConta)
       unassignedNet += txType === 'in' ? Number(tx.amount || 0) : -Number(tx.amount || 0)
+    if (tx.expense_id) countedExpenseMirrorIds.add(String(tx.expense_id))
     transactions.push({
       id: `tt-${tx.id}`,
       type: txType,
@@ -569,7 +576,7 @@ export async function fetchConsolidatedAccountingLedger(
       // conta: a guarda antiga (!bInfo.id) deixava as despesas espelhadas COM
       // conta (R$ 106.363,62) entrarem 2× no global — causa do 111.219,45.
       // A despesa continua visível no livro pelo lançamento tt- correspondente.
-      if (exp.id && ttExpenseIds.has(String(exp.id))) return
+      if (exp.id && countedExpenseMirrorIds.has(String(exp.id))) return
       transactions.push({
         id: `exp-${exp.id}`,
         date: normalizeAccountingDate(exp.payment_date || exp.due_date),
@@ -665,7 +672,7 @@ export async function fetchConsolidatedAccountingLedger(
     if (exp.status !== 'paid' || !exp.supplier_id) return
     paidExpenseBySupplierValue.set(
       `${String(exp.supplier_id)}|${Number(exp.amount || 0).toFixed(2)}`,
-      { mirrored: exp.id ? ttExpenseIds.has(String(exp.id)) : false },
+      { mirrored: exp.id ? countedExpenseMirrorIds.has(String(exp.id)) : false },
     )
   })
 
