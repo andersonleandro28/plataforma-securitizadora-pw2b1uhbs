@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
 import { AppRole, useAuth } from '@/hooks/use-auth'
 import { Loader2 } from 'lucide-react'
+import { RoleGuardErrorBoundary } from './RoleGuardErrorBoundary'
 
 interface RoleGuardProps {
   children: ReactNode
@@ -9,6 +10,12 @@ interface RoleGuardProps {
 }
 
 export function RoleGuard({ children, allowedRoles }: RoleGuardProps) {
+  // ErrorBoundary envolve a árvore protegida: um crash de render nos filhos
+  // mostra mensagem clara em vez de spinner eterno. Só é montado depois das
+  // checagens de role — guardas (Navigate) continuam inalterados.
+  const guardedChildren = (
+    <RoleGuardErrorBoundary label="rota protegida">{children}</RoleGuardErrorBoundary>
+  )
   const { user, profile, activeRole, loading, isLoadingProfile } = useAuth()
 
   console.log('[DEBUG] Iniciando autenticação/verificação de RoleGuard', {
@@ -32,11 +39,11 @@ export function RoleGuard({ children, allowedRoles }: RoleGuardProps) {
 
   // Admin users have immediate and unblocked access to any protected route
   if (profile?.is_admin || profile?.role === 'admin' || activeRole === 'admin') {
-    return <>{children}</>
+    return guardedChildren
   }
 
   if (activeRole && allowedRoles.includes(activeRole)) {
-    return <>{children}</>
+    return guardedChildren
   }
 
   return <Navigate to="/" replace />
