@@ -781,6 +781,18 @@ export async function fetchConsolidatedAccountingLedger(
       // como terceira fonte e NÃO podem contar 2× (o passo de boletos registra
       // op-bol-{rec}-{n} em treasuryRefTypes, então sem a guarda uma mov de CCB
       // com o id completo do recebível escaparia da dedup e duplicaria).
+      // INVARIANTE PROVADO EM DADOS (baixa das ops 1234567 e 12345 prorrogadas,
+      // 07–10/12/2026, BNK Digital): o mesmo recebimento é gravado em DUAS
+      // tabelas — movimentacoes_caixa (referencia_tipo='parcela_operacao',
+      // referencia_id=operação, referencia_numero=1..4) e treasury_transactions
+      // (external_ref='op-bol-{op}-{n}', Confirmado, mesma conta). Cada par casa
+      // exatamente aqui: o espelho tt é descartado no passo 3 (mesma ref em
+      // movsExternalRefs, mesmo sentido) e REGISTRADO em treasuryRefTypes; com
+      // ttEspelhoPresente, esta movimentação é a fonte única do evento — soma
+      // 1× no saldo (conta/data explícitas) e o duplicado some do extrato por
+      // completo. As refs op-bol SEM movimentação correspondente (12 linhas
+      // antigas, bank_account_id vazio) não caem neste ramo — continuam contando
+      // pela própria tesouraria no passo 3.
       const refEspelhoOperacao =
         refTipo === 'parcela_operacao' && mov.referencia_numero
           ? `op-bol-${rid}-${mov.referencia_numero}`
