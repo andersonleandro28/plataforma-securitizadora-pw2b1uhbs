@@ -373,6 +373,7 @@ export default function Expenses() {
           ? `Pagamento a fornecedor — ${supplierName}`
           : `Despesa — ${expense.description}`,
         valor: Number(expense.amount),
+        event_date: expense.payment_date || new Date().toISOString().split('T')[0],
         saldo_anterior: 0,
         saldo_novo: 0,
         referencia_id: isSupplier ? expense.supplier_id : expense.id,
@@ -1464,13 +1465,21 @@ export default function Expenses() {
 
               {expForm.status === 'paid' && (
                 <div className="space-y-2 animate-fade-in">
-                  <Label>Data de Pagamento (1ª parcela)</Label>
+                  <Label htmlFor="expense-payment-date">
+                    {expForm.is_recurring ? 'Data de Pagamento (1ª parcela)' : 'Data do Pagamento'}
+                  </Label>
                   <Input
+                    id="expense-payment-date"
                     type="date"
                     value={expForm.payment_date}
                     onChange={(e) => setExpForm({ ...expForm, payment_date: e.target.value })}
                     required
                   />
+                  <p className="text-[11px] text-muted-foreground">
+                    Data real do pagamento — pode ser retroativa (ex.: pagamento antigo registrado
+                    hoje). O extrato de caixa e os saldos mensais posicionam o lançamento nessa
+                    data.
+                  </p>
                 </div>
               )}
             </div>

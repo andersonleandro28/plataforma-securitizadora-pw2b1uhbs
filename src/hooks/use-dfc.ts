@@ -214,7 +214,7 @@ export function useDfc() {
           supabase
             .from('movimentacoes_caixa')
             .select(
-              'id, tipo, categoria, descricao, valor, user_id, created_at, referencia_id, referencia_tipo, referencia_numero',
+              'id, tipo, categoria, descricao, valor, user_id, created_at, event_date, referencia_id, referencia_tipo, referencia_numero',
             )
             .is('deleted_at', null),
           supabase
@@ -351,8 +351,12 @@ export function useDfc() {
           }
         }
 
-        // Determina data efetiva real da movimentação
-        let effectiveDate = normalizeDate(mov.created_at)
+        // Determina data efetiva real da movimentação: a DATA DO EVENTO
+        // (event_date, informada no registro manual) tem precedência;
+        // created_at é fallback — lançamentos sem data do evento seguem iguais.
+        let effectiveDate = mov.event_date
+          ? normalizeDate(mov.event_date)
+          : normalizeDate(mov.created_at)
         if (
           refTipo === 'resgate_investimento' &&
           mov.referencia_id &&

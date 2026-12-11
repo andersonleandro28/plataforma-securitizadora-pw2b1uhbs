@@ -117,7 +117,7 @@ export function useDre() {
         supabase
           .from('movimentacoes_caixa')
           .select(
-            'id, tipo, categoria, descricao, valor, created_at, referencia_tipo, referencia_id, referencia_numero',
+            'id, tipo, categoria, descricao, valor, created_at, event_date, referencia_tipo, referencia_id, referencia_numero',
           )
           .is('deleted_at', null),
         supabase
@@ -280,7 +280,12 @@ export function useDre() {
         }
 
         // Determina a data efetiva de competência/realização da movimentação:
-        let effectiveDate = normalizeDate(mov.created_at)
+        // a DATA DO EVENTO (event_date, informada no registro manual) tem
+        // precedência; created_at é fallback — lançamentos sem data do evento
+        // continuam exatamente como estavam.
+        let effectiveDate = mov.event_date
+          ? normalizeDate(mov.event_date)
+          : normalizeDate(mov.created_at)
 
         // Se for resgate de investimento, verifica a data de liquidação em investment_redemptions
         if (

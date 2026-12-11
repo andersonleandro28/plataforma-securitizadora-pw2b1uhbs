@@ -193,7 +193,7 @@ export async function fetchConsolidatedAccountingLedger(
     supabase
       .from('movimentacoes_caixa')
       .select(
-        'id, tipo, categoria, descricao, valor, user_id, created_at, referencia_id, referencia_tipo, referencia_numero, bank_account_id',
+        'id, tipo, categoria, descricao, valor, user_id, created_at, event_date, referencia_id, referencia_tipo, referencia_numero, bank_account_id',
       )
       .is('deleted_at', null),
     supabase
@@ -719,7 +719,9 @@ export async function fetchConsolidatedAccountingLedger(
       return
     }
 
-    let effectiveDate = normalizeAccountingDate(mov.created_at)
+    let effectiveDate = mov.event_date
+      ? normalizeAccountingDate(mov.event_date)
+      : normalizeAccountingDate(mov.created_at)
     if (
       refTipo === 'resgate_investimento' &&
       mov.referencia_id &&

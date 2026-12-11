@@ -14,10 +14,15 @@ import { supabase } from '@/lib/supabase/client'
 import { toast } from 'sonner'
 import { Loader2 } from 'lucide-react'
 
+// Registro manual de ENTRADA de caixa. A data do evento (event_date) é a data
+// real do depósito — retroativa ou não — e é ela que posiciona o lançamento no
+// extrato e nos saldos mensais; created_at continua registrando quando o
+// lançamento foi digitado. Preenchida com hoje quando o usuário não alterar.
 export function DepositModal({ open, onClose, onSuccess }: any) {
   const [valor, setValor] = useState('')
   const [descricao, setDescricao] = useState('')
   const [referencia, setReferencia] = useState('')
+  const [eventDate, setEventDate] = useState(new Date().toISOString().split('T')[0])
   const [loading, setLoading] = useState(false)
 
   const handleSave = async () => {
@@ -41,6 +46,7 @@ export function DepositModal({ open, onClose, onSuccess }: any) {
           categoria: 'depósito',
           descricao,
           valor: valNum,
+          event_date: eventDate || new Date().toISOString().split('T')[0],
           saldo_anterior: 0,
           saldo_novo: 0,
           referencia_tipo: 'depósito',
@@ -71,6 +77,7 @@ export function DepositModal({ open, onClose, onSuccess }: any) {
       setValor('')
       setDescricao('')
       setReferencia('')
+      setEventDate(new Date().toISOString().split('T')[0])
     } catch (err: any) {
       toast.error(err.message)
     } finally {
@@ -87,8 +94,9 @@ export function DepositModal({ open, onClose, onSuccess }: any) {
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Valor (R$)</Label>
+            <Label htmlFor="deposit-valor">Valor (R$)</Label>
             <Input
+              id="deposit-valor"
               type="number"
               step="0.01"
               value={valor}
@@ -97,16 +105,31 @@ export function DepositModal({ open, onClose, onSuccess }: any) {
             />
           </div>
           <div className="space-y-2">
-            <Label>Descrição</Label>
+            <Label htmlFor="deposit-descricao">Descrição</Label>
             <Input
+              id="deposit-descricao"
               value={descricao}
               onChange={(e) => setDescricao(e.target.value)}
               placeholder="Ex: Aporte de capital"
             />
           </div>
           <div className="space-y-2">
-            <Label>Referência (Opcional)</Label>
+            <Label htmlFor="deposit-event-date">Data do depósito</Label>
             <Input
+              id="deposit-event-date"
+              type="date"
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+            />
+            <p className="text-[11px] text-muted-foreground">
+              Data real do depósito — pode ser retroativa. O extrato posiciona o lançamento nessa
+              data.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="deposit-referencia">Referência (Opcional)</Label>
+            <Input
+              id="deposit-referencia"
               value={referencia}
               onChange={(e) => setReferencia(e.target.value)}
               placeholder="Ex: DEP-001"

@@ -125,6 +125,7 @@ export function ManageSubscriptionsDialog({
               categoria: 'subscrição_debênture',
               descricao: `Subscrição de debênture — ${payload.investor_name}`,
               valor: payload.total_amount,
+              event_date: payload.subscription_date || new Date().toISOString().split('T')[0],
               saldo_anterior: 0,
               saldo_novo: 0,
               referencia_id: newSub.id,
