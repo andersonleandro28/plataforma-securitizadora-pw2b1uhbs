@@ -667,12 +667,18 @@ export async function fetchConsolidatedAccountingLedger(
   // sem essa prova a supressão apagava desembolsos bancários reais e distintos
   // (a despesa "paga" não representava o fluxo da conta) e inflava o caixa na
   // v0.0.1242. Chave com 2 casas para tolerar ruído de float.
-  const paidExpenseBySupplierValue = new Map<string, { mirrored: boolean }>()
+  const paidExpenseBySupplierValue = new Map<
+    string,
+    { mirrored: boolean; paymentDate: string | null }
+  >()
   ;(exps || []).forEach((exp: any) => {
     if (exp.status !== 'paid' || !exp.supplier_id) return
     paidExpenseBySupplierValue.set(
       `${String(exp.supplier_id)}|${Number(exp.amount || 0).toFixed(2)}`,
-      { mirrored: exp.id ? countedExpenseMirrorIds.has(String(exp.id)) : false },
+      {
+        mirrored: exp.id ? countedExpenseMirrorIds.has(String(exp.id)) : false,
+        paymentDate: exp.payment_date || exp.due_date || null,
+      },
     )
   })
 
@@ -722,6 +728,20 @@ export async function fetchConsolidatedAccountingLedger(
     let effectiveDate = mov.event_date
       ? normalizeAccountingDate(mov.event_date)
       : normalizeAccountingDate(mov.created_at)
+
+    // Pagamento a fornecedor gravado SEM event_date (registro anterior à
+    // v0.0.1250): a DATA DE EXIBIÇÃO vem da payment_date da despesa paga
+    // correspondente (rede fornecedor+valor, mesma do dedup acima). SOMENTE
+    // derivação de data — não altera dedup, supressão, valores nem saldos.
+    if (!mov.event_date && refTipo === 'fornecedor' && mov.referencia_id) {
+      const infoDespesa = paidExpenseBySupplierValue.get(
+        `${String(mov.referencia_id)}|${Number(mov.valor || 0).toFixed(2)}`,
+      )
+      if (infoDespesa?.paymentDate) {
+        effectiveDate = normalizeAccountingDate(infoDespesa.paymentDate)
+      }
+    }
+
     if (
       refTipo === 'resgate_investimento' &&
       mov.referencia_id &&

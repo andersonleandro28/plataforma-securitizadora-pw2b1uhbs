@@ -169,7 +169,9 @@ export function useDre() {
           .select('movimentacao_caixa_id, origem_tabela, origem_id')
           .in('origem_tabela', ['fornecedores', 'despesas', 'investment_redemptions']),
         // Catálogo global de despesas para consultar data efetiva de pagamento/vencimento
-        supabase.from('expenses').select('id, payment_date, due_date, status'),
+        supabase
+          .from('expenses')
+          .select('id, payment_date, due_date, status, supplier_id, amount, created_at'),
         // Catálogo de resgates para consultar data efetiva do resgate
         supabase.from('investment_redemptions').select('id, updated_at, created_at, status'),
       ])
@@ -211,6 +213,29 @@ export function useDre() {
             movIdToExpenseId.set(m.movimentacao_caixa_id, m.origem_id)
             expenseIdToMovId.set(m.origem_id, m.movimentacao_caixa_id)
           }
+        }
+      })
+
+      // Rede fornecedor+valor das despesas PAGAS (mesma rede de dedup
+      // fornecedor+valor do ledger, passo 8): usada APENAS para derivar a DATA
+      // DE EXIBIÇÃO de movimentações de caixa de pagamento a fornecedor gravadas
+      // sem event_date (formulário anterior à v0.0.1250). Desempate pela despesa
+      // criada por último — pagamentos antigos registrados hoje têm created_at
+      // de hoje e são a origem da movimentação. NÃO altera dedup, supressão,
+      // valores nem classificação.
+      const paidExpenseDateBySupplierValue = new Map<
+        string,
+        { paymentDate: string | null; createdAt: string }
+      >()
+      ;(allPaidExpsRes.data || []).forEach((e: any) => {
+        if (e.status !== 'paid' || !e.supplier_id) return
+        const key = `${String(e.supplier_id)}|${Number(e.amount || 0).toFixed(2)}`
+        const prev = paidExpenseDateBySupplierValue.get(key)
+        if (!prev || String(e.created_at || '') > prev.createdAt) {
+          paidExpenseDateBySupplierValue.set(key, {
+            paymentDate: e.payment_date || e.due_date || null,
+            createdAt: String(e.created_at || ''),
+          })
         }
       })
 
@@ -286,6 +311,19 @@ export function useDre() {
         let effectiveDate = mov.event_date
           ? normalizeDate(mov.event_date)
           : normalizeDate(mov.created_at)
+
+        // Pagamento a fornecedor gravado SEM event_date (registro anterior à
+        // v0.0.1250): a data de exibição vem da payment_date da despesa paga
+        // correspondente (rede fornecedor+valor). Aplica-se SOMENTE quando não
+        // há event_date — a data informada pelo usuário nunca é sobrescrita.
+        if (!mov.event_date && refTipo === 'fornecedor' && mov.referencia_id) {
+          const infoDespesa = paidExpenseDateBySupplierValue.get(
+            `${String(mov.referencia_id)}|${Number(mov.valor || 0).toFixed(2)}`,
+          )
+          if (infoDespesa?.paymentDate) {
+            effectiveDate = normalizeDate(infoDespesa.paymentDate)
+          }
+        }
 
         // Se for resgate de investimento, verifica a data de liquidação em investment_redemptions
         if (
