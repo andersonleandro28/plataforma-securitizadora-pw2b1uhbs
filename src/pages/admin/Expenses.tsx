@@ -478,7 +478,11 @@ export default function Expenses() {
     }
 
     if (expForm.status === 'paid') {
-      payload.payment_date = expForm.payment_date || new Date().toISOString().split('T')[0]
+      // A data informada no formulário é SEMPRE a gravada — sem fallback silencioso
+      // para hoje (causa de lançamentos registrados no DRE na data de criação).
+      // Fallback: vencimento informado (a data que o usuário digitou), por último hoje.
+      payload.payment_date =
+        expForm.payment_date || expForm.due_date || new Date().toISOString().split('T')[0]
     } else {
       payload.payment_date = null
     }
@@ -1445,7 +1449,19 @@ export default function Expenses() {
                 <Label>{expForm.is_recurring ? 'Status da 1ª Parcela' : 'Status'}</Label>
                 <Select
                   value={expForm.status}
-                  onValueChange={(v) => setExpForm({ ...expForm, status: v })}
+                  onValueChange={(v) =>
+                    setExpForm((prev) => ({
+                      ...prev,
+                      status: v,
+                      // Ao marcar como Pago, se o usuário ainda não informou a data
+                      // de pagamento, sugere o vencimento (evita nascer vazia e cair
+                      // no fallback para hoje no save).
+                      payment_date:
+                        v === 'paid' && !prev.payment_date
+                          ? prev.due_date || prev.payment_date
+                          : prev.payment_date,
+                    }))
+                  }
                 >
                   <SelectTrigger>
                     <SelectValue />
