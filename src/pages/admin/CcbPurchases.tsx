@@ -321,6 +321,9 @@ export default function CcbPurchases() {
           categoria: 'aquisição_ccb',
           descricao: `Aquisição de CCB — ${tomadorName}`,
           valor: acq,
+          // Data do evento informada no formulário (Data Aquisição) — pode ser
+          // retroativa; é ela que posiciona o lançamento no extrato/saldos.
+          event_date: form.created_at || new Date().toISOString().split('T')[0],
           saldo_anterior: 0,
           saldo_novo: 0,
           referencia_id: newPurchase.id,
