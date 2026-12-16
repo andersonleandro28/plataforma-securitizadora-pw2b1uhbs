@@ -586,10 +586,25 @@ export async function getConsolidatedProjectedCashflow(
     })
   })
 
+  // b.1.2: Suprimir a projeção de término de carência de cotas que JÁ possuem
+  // solicitação de resgate pendente ou pago — caso contrário o mesmo fluxo apareceria
+  // DUPLICADO no relatório (linha `red-solic-*` + linha `inv-carencia-*`).
+  const investmentsWithPendingOrPaidRedemption = new Set<string>(
+    (pendingRedemptions || []).map((r: any) => r.investment_id as string).filter(Boolean),
+  )
+
   // b.2: Resgates projetados por término de carência das aplicações ativas
   // Projeta a liquidação/saída na data do fim da carência quando esta vence no futuro
   // Inclui PRINCIPAL + JUROS acumulados até a data da carência (ou hoje se já decorrida)
   ;(activeInvestments || []).forEach((inv: any) => {
+    // O aporte do investidor NÃO é fluxo de caixa projetado: o dinheiro JÁ ENTROU no caixa
+    // real na subscrição (movimentacoes_caixa / treasury 'investment-*') e só volta a ser
+    // fluxo quando o resgate é pago (saída principal + juros). Portanto, cotas com
+    // solicitação de resgate pendente/paga são SUPRIMIDAS daqui (o resgate já é projetado
+    // no bloco b.1) e cotas sem solicitação permanecem projetadas SOMENTE como a saída
+    // futura (principal + juros), nunca como uma "entrada" do aporte.
+    if (investmentsWithPendingOrPaidRedemption.has(inv.id)) return
+
     const prof = Array.isArray(inv.profiles) ? inv.profiles[0] : inv.profiles
     const prod = Array.isArray(inv.investment_products)
       ? inv.investment_products[0]
