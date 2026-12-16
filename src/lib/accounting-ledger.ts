@@ -158,6 +158,10 @@ export async function fetchConsolidatedAccountingLedger(
     { data: tt },
     { data: companyBanks },
     { data: mapMovs },
+    // Espelhos de despesa lançados pela tesouraria (tt.expense_id): insumo da
+    // exclusão total do espelho mov- de despesa no passo 8 — a tarifa PIX do
+    // resgate pago não pode aparecer 2× no extrato (despesa + tesouraria).
+    { data: expenseMirrors },
   ] = await Promise.all([
     supabase
       .from('debenture_subscriptions')
@@ -221,6 +225,15 @@ export async function fetchConsolidatedAccountingLedger(
       .from('mapeamento_movimentacoes')
       .select('movimentacao_caixa_id, origem_tabela, origem_id')
       .in('origem_tabela', ['fornecedores', 'despesas', 'investment_redemptions']),
+    // Espelhos de despesa lançados pela tesouraria (tt.expense_id): insumo da
+    // exclusão total do espelho mov- de despesa no passo 8 — a tarifa PIX do
+    // resgate pago não pode aparecer 2× no extrato (despesa + tesouraria).
+    supabase
+      .from('treasury_transactions')
+      .select('id, expense_id')
+      .not('expense_id', 'is', null)
+      .is('deleted_at', null)
+      .or('status.eq.Confirmado,status.is.null'),
   ])
 
   // Despesas já espelhadas pela tesouraria (tt.expense_id): uma despesa espelhada
@@ -239,7 +252,13 @@ export async function fetchConsolidatedAccountingLedger(
   // inflado em R$ 1.621). Com o conjunto "counted" o evento conta EXATAMENTE
   // uma vez: ou pelo espelho (tt-), ou pela despesa/movimentação quando o
   // espelho não chega a ser lançado.
+  // Preenchido a partir do fetch dedicado (tt com expense_id, Confirmado ou sem
+  // status — mesma janela do passo 3): só espelho EFETIVAMENTE lançado no livro
+  // prova que o desembolso já foi contabilizado pela tesouraria.
   const countedExpenseMirrorIds = new Set<string>()
+  ;(expenseMirrors || []).forEach((m: any) => {
+    if (m.expense_id) countedExpenseMirrorIds.add(String(m.expense_id))
+  })
 
   const expenseMap = new Map<
     string,
