@@ -569,17 +569,29 @@ export async function getConsolidatedProjectedCashflow(
     const paidVal = Number(red.net_value || red.gross_value || 0)
     if (paidVal <= 0) return
 
+    // Decomposição principal + juros conforme registrado na aprovação/pagamento do resgate:
+    // gross_value = principal + juros; yield_amount = juros; net_value = gross_value − IRRF.
+    // O valor + juros continuam registrados após o pagamento (mesma decomposição da linha
+    // `red-solic-*` pendente), evitando que a saída "perca" os juros ao virar realizada.
+    const paidYield = Number(red.yield_amount || 0)
+    const paidGross = Number(red.gross_value || red.net_value || 0)
+    const paidPrincipal = Math.max(0, paidGross - paidYield)
+    const fmtBRL = (v: number) =>
+      v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
     items.push({
       id: `red-paid-${red.id}`,
       date: paidDateStr,
       type: 'out',
       origin: 'resgate_investimento',
       originLabel: 'Resgate Realizado',
-      description: `Resgate pago — ${investorName}`,
+      description: `Resgate pago — ${investorName} (${red.requested_quotas} cotas) [Principal R$ ${fmtBRL(paidPrincipal)} + Juros R$ ${fmtBRL(paidYield)}]`,
       entityName: investorName,
       entityDocument: investorDoc,
       category: 'Resgate de Investimento (Realizado)',
       amount: paidVal,
+      principalAmount: paidPrincipal,
+      yieldAmount: paidYield,
       status: 'realizado',
       referenceId: red.id,
       isManual: false,
