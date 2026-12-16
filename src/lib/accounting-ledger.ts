@@ -776,6 +776,24 @@ export async function fetchConsolidatedAccountingLedger(
       return
     }
 
+    // Mesma regra para o espelho de DESPESA (referencia_tipo='despesa'): quando a
+    // despesa vinculada já é contabilizada pelo lançamento de tesouraria
+    // (tt.expense_id — passos 3/5), a movimentação de caixa é a SEGUNDA linha do
+    // mesmo evento e some da listagem por completo (o evento aparece UMA ÚNICA
+    // VEZ, pelo tt-). Caso concreto: tarifa PIX automática do resgate pago
+    // aparecia 2× no extrato — "Despesa Operacional" (esta mov) + a tt da
+    // despesa — mas só uma contabilizava. Despesa vinculada SEM espelho de
+    // tesouraria ativo segue a regra de ouro acima (listada como
+    // dedup_suppressed): é o único registro da saída.
+    if (
+      refTipo === 'despesa' &&
+      type === 'out' &&
+      mov.referencia_id &&
+      countedExpenseMirrorIds.has(String(mov.referencia_id))
+    ) {
+      return
+    }
+
     // Deduplicação simétrica Tesouraria ↔ Movimentações de Caixa (o espelho do
     // passo 3): se esta movimentação referencia o MESMO evento financeiro que
     // uma transação de tesouraria já lançada (mesma parcela de CCB/Operação,

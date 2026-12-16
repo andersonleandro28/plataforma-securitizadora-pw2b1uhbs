@@ -579,11 +579,16 @@ export function BankAccountStatement({
                     // árvore inteira (sem ErrorBoundary) e a rota caía no RoleGuard.
                     const categoryText = t.category ?? ''
                     const descriptionText = t.description ?? ''
+                    // Tarifa bancária (ex.: Tarifa PIX do resgate pago) tem
+                    // "Transferências" no nome da categoria, mas NÃO é
+                    // transferência entre contas — exibia o badge errado.
+                    const isBankFee = categoryText.toLowerCase().includes('tarifa')
                     const isTransfer =
-                      categoryText.toLowerCase().includes('transferência') ||
-                      categoryText.toLowerCase().includes('transferencia') ||
-                      descriptionText.toLowerCase().includes('transferência entre contas') ||
-                      descriptionText.toLowerCase().includes('transferencia entre contas')
+                      !isBankFee &&
+                      (categoryText.toLowerCase().includes('transferência') ||
+                        categoryText.toLowerCase().includes('transferencia') ||
+                        descriptionText.toLowerCase().includes('transferência entre contas') ||
+                        descriptionText.toLowerCase().includes('transferencia entre contas'))
 
                     return (
                       <TableRow key={t.id} className="hover:bg-muted/40">
